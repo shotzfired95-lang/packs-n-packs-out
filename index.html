@@ -1111,9 +1111,8 @@
       .id-file { position: absolute; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
       .rv-id { display: inline-flex; align-items: center; gap: 8px; min-width: 0; }
 
-      /* ===== FILTER PANEL + TURKEY DEAL (added 2026-11-24) ===== */
+      /* ===== FILTER PANEL + SALE BADGES (added 2026-11-24; turkey deal retired Dec 9, 2026 — Christmas-tree badges only) ===== */
       .holiday-badge { position: absolute; bottom: 10px; left: 10px; z-index: 3; background: linear-gradient(135deg, #14532d, #166534); color: #ffe9b0; border: 1.5px solid #efd9a0; font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; box-shadow: 0 4px 12px rgba(20, 13, 5, 0.4); pointer-events: none; white-space: nowrap; }
-      .turkey-badge { position: absolute; bottom: 10px; left: 10px; z-index: 3; background: linear-gradient(135deg, #c1271b, #8f1d12); color: #ffe9b0; border: 1.5px solid #efd9a0; font-family: "Archivo", sans-serif; font-size: 11px; font-weight: 800; letter-spacing: 0.09em; text-transform: uppercase; padding: 6px 10px; border-radius: 999px; box-shadow: 0 4px 12px rgba(20, 13, 5, 0.4); pointer-events: none; white-space: nowrap; }
       .filter-drawer { z-index: 175; }
       .filter-scroll { overflow-y: auto; flex: 1; padding: 6px 20px 18px; overscroll-behavior: contain; }
       .filter-sec { padding: 14px 0 6px; border-bottom: 1px solid var(--line); }
@@ -1142,6 +1141,27 @@
       .ftag { display: inline-flex; align-items: center; gap: 6px; background: var(--espresso); color: var(--gold-pale); font-family: "Archivo", sans-serif; font-size: 13px; font-weight: 700; padding: 6px 6px 6px 12px; border-radius: 999px; }
       .ftag-x { width: 22px; height: 22px; border-radius: 50%; border: none; background: rgba(255, 255, 255, 0.16); color: #fff; font-size: 15px; line-height: 1; cursor: pointer; display: inline-flex; align-items: center; justify-content: center; padding: 0; }
       .ftag-clear { font-family: "Archivo", sans-serif; font-size: 13.5px; font-weight: 700; background: none; border: none; color: var(--gold-bright); text-decoration: underline; cursor: pointer; padding: 6px 4px; }
+
+      /* ============ CHRISTMAS THEME — December 2026 (owner order Dec 9) ============
+         Whole-site holiday skin: big top banner, deep green + red worked into the
+         gold brand, garland trim, falling snow (JS at end of script). Skin only —
+         store, prices, checkout and memberships unchanged. Comes off Jan 1, 2027
+         from the pre-theme backup. */
+      .holiday-top-banner { background: linear-gradient(135deg, #14532d 0%, #166534 55%, #14532d 100%); color: #fdf6e0; text-align: center; padding: 20px 16px 16px; border-bottom: 4px solid var(--gold-bright); }
+      .holiday-top-banner .htb-big { font-family: "Archivo", sans-serif; font-weight: 900; font-size: clamp(24px, 5.6vw, 44px); letter-spacing: 0.01em; line-height: 1.12; color: #fff7dd; text-shadow: 0 2px 0 #7f1d1d, 0 4px 14px rgba(0,0,0,0.35); }
+      .holiday-top-banner .htb-sub { margin-top: 8px; font-family: "Archivo", sans-serif; font-weight: 800; font-size: clamp(13px, 2.8vw, 19px); letter-spacing: 0.06em; color: #ffd966; text-transform: uppercase; }
+      .garland-strip { height: 14px; background-image: radial-gradient(circle at 8px 7px, #c1271b 4px, transparent 4.5px), radial-gradient(circle at 26px 7px, #e9c46a 4px, transparent 4.5px), radial-gradient(circle at 44px 7px, #2e7d32 4px, transparent 4.5px); background-size: 54px 14px; background-repeat: repeat-x; background-color: #14532d; }
+      .ticker { background: #7f1d1d; color: #ffe9b0; }
+      .shop-header { box-shadow: 0 2px 0 #14532d, 0 10px 24px rgba(36, 26, 16, 0.12); }
+      .sec-head .tag { color: #b91c1c; }
+      .sec-head h2 { color: #14532d; }
+      .gold-rule { background: linear-gradient(90deg, #c1271b, var(--gold-bright), #2e7d32); }
+      .btn-espresso { background: #14532d; }
+      .btn-espresso:hover { background: #166534; }
+      footer { background: #10291a; }
+      .prod:hover { border-color: #2e7d32; }
+      .age-card, .market-card { border-top: 6px solid #b91c1c; }
+      #snowCanvas { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 300; }
     </style>
   </head>
   <body>
@@ -1187,6 +1207,11 @@
 
     <!-- Storefront shell -->
     <div id="appShell" hidden>
+      <div class="holiday-top-banner" role="note">
+        <div class="htb-big">🎄 WE GO CRAZY FOR THE HOLIDAY SEASON! 🎄</div>
+        <div class="htb-sub">$100 OFF EVERY P + FREE SHIPPING ON ALL ORDERS — SHIPPING CLOSES SATURDAY, DEC 12</div>
+      </div>
+      <div class="garland-strip" aria-hidden="true"></div>
       <div class="maintenance-banner" id="maintenanceBanner" role="alert" hidden>
         <div class="wrap maintenance-banner-in">🛠️ We’re still putting the finishing touches on — the store is under maintenance and ordering is paused. Opening Tuesday, November 24. Thanks for rocking with us while we build this right.</div>
       </div>
@@ -1399,6 +1424,7 @@
                 <p>These items are for pickup and local delivery only — they are never shipped. Pick them up at your spot or get them delivered locally, same as any order.</p>
                 <div class="gold-rule"></div>
               </div>
+              <p class="local-note" style="margin-bottom:14px;">🎄 Pickup &amp; delivery are paused through Saturday, Dec 12 — the store is shipping-only for the Holiday Event. This section reopens when pickup &amp; delivery return.</p>
               <div class="prod-grid" id="localGrid"></div>
               <div class="local-empty" id="localEmpty">
                 <strong>No local items on the shelf yet</strong>
@@ -3396,7 +3422,6 @@
           var mediaHtml = p.video ? '<video muted loop playsinline preload="metadata"></video><img class="gimg" alt="" hidden />' + badge : '<img alt="" />' + badge;
           if (p.sku) mediaHtml += '<span class="pgal-item">Item #' + p.sku + '</span>';
           if (p.soldOut) mediaHtml += '<span class="soldout-sign">Sold Out</span>';
-          if (isTurkeyDeal(p)) mediaHtml += '<span class="turkey-badge">\uD83E\uDD83 Turkey Deal</span>';
           if (isHolidayDeal(p)) mediaHtml += '<span class="holiday-badge">🎄 $100 OFF / P</span>';
           card.innerHTML =
             '<div class="pimg">' + mediaHtml + "</div>" +
@@ -3569,6 +3594,7 @@
            Half Pound / Quarter Pound) and the pen/cart small-order fee.
            Flip this one constant to pause shipping again. */
         var SHIPPING_PAUSED = false;
+        var LOCAL_PAUSED = true; /* Pickup & delivery locked through Sat Dec 12, 2026 (owner order Dec 9) — shipping only for the Holiday Event. Lifted in the Dec 13 revert. */
         /* ================= Maintenance mode =================
            Flip MAINTENANCE_MODE to false in this one place when the
            store officially opens. While it is true: a maintenance
@@ -3607,6 +3633,7 @@
           var hasMain = cartHasMainItems();
           if (hasLocal && hasMain) return { mode: "mixed", allowed: [], blocked: true, notice: "Your cart mixes Local items with regular items. Local items are pickup or delivery only, and regular items ship only — please split this into two separate orders." };
           if (hasLocal) return { mode: "local", allowed: ["pickup", "delivery"], blocked: false, notice: "Your cart has local-only items — those are pickup or delivery only, so shipping isn’t available for this order." };
+          if (hasLocal && LOCAL_PAUSED) return { mode: "local", allowed: [], blocked: true, notice: "Pickup & delivery are paused through Saturday, December 12 — shipping only right now, and Local items can't ship, so they can't be ordered until pickup & delivery return." };
           if (SHIPPING_PAUSED) return { mode: "main", allowed: [], blocked: true, notice: "Shipping is temporarily paused — pickup & local delivery are available for Local section items. The items in your cart ship only, so they can’t be ordered until shipping returns." };
           return { mode: "main", allowed: ["shipping"], blocked: false, notice: "Regular items ship only — pickup & local delivery are for items in the Local Pickup & Delivery section." };
         }
@@ -3627,8 +3654,12 @@
           var hasLocal = cartHasLocalOnly();
           if (hasLocal && state.fulfillment === "shipping") state.fulfillment = "pickup";
           if (gate.mode === "main" && (state.fulfillment === "pickup" || state.fulfillment === "delivery")) state.fulfillment = "shipping";
+          if (LOCAL_PAUSED && !hasLocal) state.fulfillment = "shipping";
           document.querySelectorAll("[data-ful]").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-ful") === state.fulfillment ? "true" : "false");
+            if (LOCAL_PAUSED && (b.getAttribute("data-ful") === "pickup" || b.getAttribute("data-ful") === "delivery")) {
+              b.disabled = true; b.setAttribute("aria-disabled", "true"); b.title = "Paused through Saturday, December 12 — shipping only right now";
+            }
             if (b.getAttribute("data-ful") === "shipping") {
               if (hasLocal) { b.disabled = true; b.setAttribute("aria-disabled", "true"); b.title = "Not available — your cart has local-only items"; }
               else { b.disabled = false; b.removeAttribute("aria-disabled"); b.title = ""; }
@@ -3734,7 +3765,7 @@
             box.appendChild(chip);
           });
         }
-        /* ===== FILTER PANEL + TURKEY DEAL — added 2026-11-24 =====
+        /* ===== FILTER PANEL + SALE BADGES — added 2026-11-24; turkey deal retired Dec 9, 2026 — Christmas-tree badges only =====
            One source of truth: state.filters. shopList() (below) is
            still the single render pipeline — it now also calls
            productMatchesFilters(), and the legacy single-feel state
@@ -3742,13 +3773,6 @@
            home/shop "Shop by Feel" chips and this panel can never
            disagree: the chips toggle state.filters.feels, and any
            shopFeel set by older paths still applies.
-           TURKEY DEAL: SALE_SKUS marks the 11 Thanksgiving-sale
-           products; buildCard() stamps a badge on their cards in
-           every grid (shop, search, home, local, favorites — all use
-           buildCard). To end the promo: empty SALE_SKUS (and revert
-           the sale prices) — the badge disappears everywhere. */
-        var SALE_SKUS = {};
-        function isTurkeyDeal(p) { return !!(p && p.sku && SALE_SKUS[p.sku]); }
         /* HOLIDAY EVENT (2026-12-09 to 2026-12-12): every product that
            sells by the Pound carries the $100 OFF / P badge; the $100 is
            already taken off the Pound prices in the catalog data. To end
@@ -6863,11 +6887,12 @@
           if (hasLocalCo && state.fulfillment === "shipping") state.fulfillment = "pickup";
           if (gate.mode === "main" && (state.fulfillment === "pickup" || state.fulfillment === "delivery")) state.fulfillment = "shipping";
           var mainOnlyCo = gate.mode === "main";
+          var localPausedCo = LOCAL_PAUSED;
           var shipDisCo = hasLocalCo || SHIPPING_PAUSED;
           var shipTitleCo = hasLocalCo ? "Not available — your cart has local-only items" : (SHIPPING_PAUSED ? "Shipping is temporarily paused" : "");
           var seg = '<span class="fb-title">How are you getting it?</span><span class="seg" role="group" aria-label="Fulfillment">' +
-            '<button type="button" data-ful="pickup" aria-pressed="' + (state.fulfillment === "pickup" ? "true" : "false") + '"' + (mainOnlyCo ? ' disabled aria-disabled="true" title="Not available — regular items ship only"' : "") + '>Pickup</button>' +
-            '<button type="button" data-ful="delivery" aria-pressed="' + (state.fulfillment === "delivery" ? "true" : "false") + '"' + (mainOnlyCo ? ' disabled aria-disabled="true" title="Not available — regular items ship only"' : "") + '>Delivery</button>' +
+            '<button type="button" data-ful="pickup" aria-pressed="' + (state.fulfillment === "pickup" ? "true" : "false") + '"' + ((mainOnlyCo || localPausedCo) ? ' disabled aria-disabled="true" title="' + (localPausedCo ? "Paused through Saturday, December 12 — shipping only right now" : "Not available — regular items ship only") + '"' : "") + '>Pickup</button>' +
+            '<button type="button" data-ful="delivery" aria-pressed="' + (state.fulfillment === "delivery" ? "true" : "false") + '"' + ((mainOnlyCo || localPausedCo) ? ' disabled aria-disabled="true" title="' + (localPausedCo ? "Paused through Saturday, December 12 — shipping only right now" : "Not available — regular items ship only") + '"' : "") + '>Delivery</button>' +
             '<button type="button" data-ful="shipping" aria-pressed="' + (state.fulfillment === "shipping" ? "true" : "false") + '"' + (shipDisCo ? ' disabled aria-disabled="true" title="' + shipTitleCo + '"' : "") + '>Shipping</button></span>';
           var gateNote = gate.notice ? '<p class="local-note">' + gate.notice + "</p>" : "";
           if (gate.blocked) {
@@ -8424,6 +8449,7 @@
           var name = f.name.value.trim(), phone = f.phone.value.trim(), time = f.time.value;
           if (!cartCount()) { msg.className = "form-msg err"; msg.textContent = "Your cart is empty — add something from the menu first."; return; }
           if (!name || !phone || !time) { msg.className = "form-msg err"; msg.textContent = "Please add your name, mobile phone, and a time so we can have your order ready."; return; }
+          if (LOCAL_PAUSED && cartHasLocalOnly()) { msg.className = "form-msg err"; msg.textContent = "Pickup & delivery are paused through Saturday, December 12 — Local items can't be ordered until they return."; return; }
           if (cartHasLocalOnly() && state.fulfillment === "shipping") { msg.className = "form-msg err"; msg.textContent = "Your cart has local-only items — those are pickup or delivery only, so shipping isn’t available for this order."; return; }
           var gateSub = fulfillmentGate();
           if (gateSub.mode === "mixed") { msg.className = "form-msg err"; msg.textContent = gateSub.notice; return; }
@@ -11528,6 +11554,41 @@
         renderCart();
         renderTickets();
         focusLinkedProduct();
+
+        /* CHRISTMAS THEME — falling snow (December 2026; pointer-events none,
+           reduced-motion safe; removed with the theme Jan 1, 2027). */
+        try {
+          if (!reduceMotion) {
+            var snowCv = document.createElement("canvas");
+            snowCv.id = "snowCanvas";
+            snowCv.setAttribute("aria-hidden", "true");
+            document.body.appendChild(snowCv);
+            var sctx = snowCv.getContext("2d");
+            var flakes = [];
+            function snowSize() {
+              snowCv.width = window.innerWidth; snowCv.height = window.innerHeight;
+              flakes = [];
+              var n = Math.min(90, Math.floor(window.innerWidth / 14));
+              for (var i = 0; i < n; i++) flakes.push({ x: Math.random() * snowCv.width, y: Math.random() * snowCv.height, r: 1 + Math.random() * 2.2, s: 0.4 + Math.random() * 0.9, p: Math.random() * 6.28 });
+            }
+            snowSize();
+            window.addEventListener("resize", snowSize);
+            (function snowTick() {
+              sctx.clearRect(0, 0, snowCv.width, snowCv.height);
+              sctx.fillStyle = "rgba(255,255,255,0.85)";
+              sctx.beginPath();
+              for (var i = 0; i < flakes.length; i++) {
+                var f = flakes[i];
+                f.y += f.s; f.p += 0.01; f.x += Math.sin(f.p) * 0.4;
+                if (f.y > snowCv.height + 4) { f.y = -4; f.x = Math.random() * snowCv.width; }
+                sctx.moveTo(f.x, f.y);
+                sctx.arc(f.x, f.y, f.r, 0, 6.29);
+              }
+              sctx.fill();
+              requestAnimationFrame(snowTick);
+            })();
+          }
+        } catch (e) {}
       })();
     </script>
   </body>
