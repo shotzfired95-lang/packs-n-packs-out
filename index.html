@@ -2522,6 +2522,22 @@
             video: "assets/s1123ec-exotic-candiez.mp4", poster: "assets/s1123ec-exotic-candiez-poster.jpg", img: "assets/s1123ec-exotic-candiez-poster.jpg", badge: "NEW", pick: false, localOnly: true, sizes: [ { l: "1 oz", p: 80 }, { l: "14g", p: 45 }, { l: "7g", p: 25 }, { l: "3.5g", p: 15 } ],
             type: "Hybrid", thc: "Typical THC: 20–25%", flavor: "Sweet candy, fruity and sugary", feel: "Relaxed, euphoric and happy",
             desc: "Exotic Candiez is a sweet candy flower — sugar-rush flavor in every hit. Local section — pickup or local delivery only." },
+          { id: "s1127csm", brand: "Packs N' Packs Out", name: "Candy Store Medium", sku: "S1127CSM", cat: "Flower", soldOut: true, comingSoon: true,
+            video: "assets/s1127csm-candy-store-medium.mp4", poster: "assets/s1127csm-candy-store-medium-poster.jpg", img: "assets/s1127csm-candy-store-medium-poster.jpg", badge: "COMING 🔜", pick: false, sizes: [ { l: "Pound", p: 942.5 }, { l: "Half Pound", p: 518.5 }, { l: "Quarter Pound", p: 282.75 } ],
+            type: "Hybrid", thc: "Typical THC: 20–25%", flavor: "Sweet candy, fruity and sugary", feel: "Relaxed, euphoric and happy",
+            desc: "Candy Store Medium is a sweet candy flower with medium buds — sugar-rush flavor in every hit. Coming soon — keep your eyes open." },
+          { id: "s1127csm-local", brand: "Packs N' Packs Out", name: "Candy Store Medium", sku: "S1127CSM", cat: "Flower", soldOut: true, comingSoon: true,
+            video: "assets/s1127csm-candy-store-medium.mp4", poster: "assets/s1127csm-candy-store-medium-poster.jpg", img: "assets/s1127csm-candy-store-medium-poster.jpg", badge: "COMING 🔜", pick: false, localOnly: true, sizes: [ { l: "1 oz", p: 80 }, { l: "14g", p: 45 }, { l: "7g", p: 25 }, { l: "3.5g", p: 15 } ],
+            type: "Hybrid", thc: "Typical THC: 20–25%", flavor: "Sweet candy, fruity and sugary", feel: "Relaxed, euphoric and happy",
+            desc: "Candy Store Medium is a sweet candy flower with medium buds — sugar-rush flavor in every hit. Coming soon to the Local section — pickup or local delivery only." },
+          { id: "s1126utm", brand: "Packs N' Packs Out", name: "Unicorn Tears Medium", sku: "S1126UTM", cat: "Flower", soldOut: true, comingSoon: true,
+            video: "assets/s1126utm-unicorn-tears-medium.mp4", poster: "assets/s1126utm-unicorn-tears-medium-poster.jpg", img: "assets/s1126utm-unicorn-tears-medium-poster.jpg", badge: "COMING 🔜", pick: false, sizes: [ { l: "Pound", p: 942.5 }, { l: "Half Pound", p: 518.5 }, { l: "Quarter Pound", p: 282.75 } ],
+            type: "Hybrid", thc: "Typical THC: 20–25%", flavor: "Sweet, fruity and candy", feel: "Relaxed, euphoric and happy",
+            desc: "Unicorn Tears Medium is a sweet, fruity flower with medium buds — candy flavor in every hit. Coming soon — keep your eyes open." },
+          { id: "s1126utm-local", brand: "Packs N' Packs Out", name: "Unicorn Tears Medium", sku: "S1126UTM", cat: "Flower", soldOut: true, comingSoon: true,
+            video: "assets/s1126utm-unicorn-tears-medium.mp4", poster: "assets/s1126utm-unicorn-tears-medium-poster.jpg", img: "assets/s1126utm-unicorn-tears-medium-poster.jpg", badge: "COMING 🔜", pick: false, localOnly: true, sizes: [ { l: "1 oz", p: 80 }, { l: "14g", p: 45 }, { l: "7g", p: 25 }, { l: "3.5g", p: 15 } ],
+            type: "Hybrid", thc: "Typical THC: 20–25%", flavor: "Sweet, fruity and candy", feel: "Relaxed, euphoric and happy",
+            desc: "Unicorn Tears Medium is a sweet, fruity flower with medium buds — candy flavor in every hit. Coming soon to the Local section — pickup or local delivery only." },
           { id: "s1075tl", brand: "Packs N' Packs Out", name: "Tropical Infusion", sku: "S1075TL", cat: "Flower",
             video: "assets/s1075tl-tropical-infusion.mp4", poster: "assets/s1075tl-tropical-infusion-poster.jpg", img: "assets/s1075tl-tropical-infusion-poster.jpg", badge: "", pick: false, sizes: [ { l: "Pound", p: 712.5 }, { l: "Half Pound", p: 447 }, { l: "Quarter Pound", p: 243.75 } ],
             type: "Sativa-dominant Hybrid (60/40)", thc: "Typical THC: 20–23%", flavor: "Pineapple, mango and citrus", feel: "Energetic, creative and euphoric",
@@ -3421,7 +3437,7 @@
           var badge = p.badge ? '<span class="pbadge"></span>' : "";
           var mediaHtml = p.video ? '<video muted loop playsinline preload="metadata"></video><img class="gimg" alt="" hidden />' + badge : '<img alt="" />' + badge;
           if (p.sku) mediaHtml += '<span class="pgal-item">Item #' + p.sku + '</span>';
-          if (p.soldOut) mediaHtml += '<span class="soldout-sign">Sold Out</span>';
+          if (p.soldOut) mediaHtml += '<span class="soldout-sign">' + (p.comingSoon ? "Coming Soon 🔜" : "Sold Out") + '</span>';
           if (isHolidayDeal(p)) mediaHtml += '<span class="holiday-badge">🎄 $100 OFF / P</span>';
           card.innerHTML =
             '<div class="pimg">' + mediaHtml + "</div>" +
@@ -3540,8 +3556,8 @@
              drop item: ember note, disabled button, SOLD OUT sign across
              the media (added above). They stay browsable, never buyable. */
           if (p.soldOut) {
-            if (dNote) { dNote.hidden = false; dNote.className = "drop-note ember"; dNote.textContent = "Sold out — this item is gone."; }
-            addBtn.disabled = true; addBtn.textContent = "Sold Out";
+            if (dNote) { dNote.hidden = false; dNote.className = "drop-note " + (p.comingSoon ? "gold" : "ember"); dNote.textContent = p.comingSoon ? "Coming soon — keep your eyes open. 👀" : "Sold out — this item is gone."; }
+            addBtn.disabled = true; addBtn.textContent = p.comingSoon ? "Coming Soon 🔜" : "Sold Out";
           } else if (dAcc.inDrop && dNote) {
             if (dAcc.left <= 0) {
               dNote.hidden = false; dNote.className = "drop-note ember"; dNote.textContent = "Sold out — this drop item is gone.";
