@@ -539,6 +539,19 @@
       .prod .pprice { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 19px; margin-top: 6px; }
       .prod .pprice small { font-weight: 600; font-size: 12px; color: var(--ink-soft); }
       .prod .pmember { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px; color: var(--gold); margin-top: 2px; }
+      .prod .pimg video, .prod .pimg img { cursor: zoom-in; }
+      .media-viewer { position: fixed; inset: 0; z-index: 400; background: rgba(12, 7, 2, 0.94); display: flex; flex-direction: column; align-items: center; justify-content: center; padding: 18px; }
+      .media-viewer[hidden] { display: none; }
+      .mv-head { width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: space-between; gap: 12px; color: #fff; margin-bottom: 12px; }
+      .mv-title { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 17px; line-height: 1.25; }
+      .mv-title small { display: block; font-weight: 600; font-size: 12px; color: var(--gold-pale, #e8d9ae); letter-spacing: 0.06em; }
+      .mv-close { flex: none; width: 42px; height: 42px; border-radius: 50%; border: 2px solid rgba(255,255,255,0.7); background: transparent; color: #fff; font-size: 20px; font-weight: 900; cursor: pointer; }
+      .mv-stage { width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: center; }
+      .mv-stage video, .mv-stage img { max-width: 100%; max-height: 74vh; border-radius: 14px; box-shadow: 0 18px 50px rgba(0,0,0,0.6); background: #000; }
+      .mv-nav { width: 100%; max-width: 560px; display: flex; align-items: center; justify-content: space-between; margin-top: 14px; color: #fff; }
+      .mv-btn { min-width: 92px; padding: 10px 16px; border-radius: 999px; border: 2px solid var(--gold, #c9a227); background: transparent; color: #fff; font-family: "Archivo", sans-serif; font-weight: 800; font-size: 14px; cursor: pointer; }
+      .mv-btn:disabled { opacity: 0.35; cursor: default; }
+      .mv-count { font-family: "Archivo", sans-serif; font-weight: 700; font-size: 13px; letter-spacing: 0.08em; }
       .prod select { margin-top: 8px; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-height: 42px; }
       .prod .add { margin-top: 10px; width: 100%; min-height: 46px; padding: 10px 12px; font-size: 14px; }
       /* Favorite heart on every product card — top-right of the media,
@@ -3431,6 +3444,68 @@
             else { e.target.pause(); }
           });
         }, { threshold: 0.2 }) : null;
+        /* Media viewer (owner order Dec 10): tap a product photo or
+           video to view it big — full-screen, swipe through the
+           video + stills with Prev/Next, close on X, backdrop, Esc. */
+        var mvEl = null, mvMedia = [], mvIdx = 0;
+        function openMediaViewer(p, media, idx) {
+          if (!mvEl) {
+            mvEl = document.createElement("div");
+            mvEl.className = "media-viewer"; mvEl.hidden = true;
+            mvEl.setAttribute("role", "dialog"); mvEl.setAttribute("aria-modal", "true");
+            mvEl.innerHTML =
+              '<div class="mv-head"><div class="mv-title"></div><button type="button" class="mv-close" aria-label="Close viewer">✕</button></div>' +
+              '<div class="mv-stage"></div>' +
+              '<div class="mv-nav"><button type="button" class="mv-btn mv-prev">← Prev</button><span class="mv-count"></span><button type="button" class="mv-btn mv-next">Next →</button></div>';
+            document.body.appendChild(mvEl);
+            mvEl.querySelector(".mv-close").addEventListener("click", closeMediaViewer);
+            mvEl.addEventListener("click", function (ev) { if (ev.target === mvEl) closeMediaViewer(); });
+            mvEl.querySelector(".mv-prev").addEventListener("click", function () { mvShow(mvIdx - 1); });
+            mvEl.querySelector(".mv-next").addEventListener("click", function () { mvShow(mvIdx + 1); });
+            document.addEventListener("keydown", function (ev) {
+              if (mvEl.hidden) return;
+              if (ev.key === "Escape") closeMediaViewer();
+              else if (ev.key === "ArrowLeft") mvShow(mvIdx - 1);
+              else if (ev.key === "ArrowRight") mvShow(mvIdx + 1);
+            });
+          }
+          mvMedia = media;
+          mvEl.querySelector(".mv-title").innerHTML = "";
+          mvEl.querySelector(".mv-title").appendChild(document.createTextNode(p.name));
+          if (p.sku) { var sm = document.createElement("small"); sm.textContent = "Item #" + p.sku; mvEl.querySelector(".mv-title").appendChild(sm); }
+          mvEl.hidden = false;
+          document.body.style.overflow = "hidden";
+          mvShow(idx || 0);
+        }
+        function mvShow(idx) {
+          if (!mvMedia.length) return;
+          mvIdx = Math.max(0, Math.min(mvMedia.length - 1, idx));
+          var m = mvMedia[mvIdx];
+          var stage = mvEl.querySelector(".mv-stage");
+          stage.innerHTML = "";
+          if (m.kind === "video") {
+            var v = document.createElement("video");
+            v.src = m.src; if (m.poster) v.poster = m.poster;
+            v.controls = true; v.autoplay = true; v.muted = true; v.loop = true; v.playsInline = true;
+            stage.appendChild(v);
+            var pr = v.play(); if (pr && pr.catch) pr.catch(function () {});
+          } else {
+            var im = document.createElement("img");
+            im.src = m.src; im.alt = "Product photo";
+            stage.appendChild(im);
+          }
+          mvEl.querySelector(".mv-count").textContent = (mvIdx + 1) + " / " + mvMedia.length;
+          mvEl.querySelector(".mv-prev").disabled = mvIdx === 0;
+          mvEl.querySelector(".mv-next").disabled = mvIdx === mvMedia.length - 1;
+          mvEl.querySelector(".mv-nav").style.visibility = mvMedia.length > 1 ? "visible" : "hidden";
+        }
+        function closeMediaViewer() {
+          if (!mvEl) return;
+          var v = mvEl.querySelector("video");
+          if (v) v.pause();
+          mvEl.hidden = true;
+          document.body.style.overflow = "";
+        }
         function buildCard(p) {
           var card = document.createElement("article");
           card.className = "prod";
@@ -3467,10 +3542,7 @@
             if (p.poster) vid.poster = p.poster;
             vid.setAttribute("aria-label", p.name + " — flower video");
             if (videoIO) videoIO.observe(vid);
-            vid.addEventListener("click", function () {
-              if (vid.paused) { var pr2 = vid.play(); if (pr2 && pr2.catch) pr2.catch(function () {}); }
-              else vid.pause();
-            });
+            vid.addEventListener("click", function () { openMediaViewer(p, viewerMedia, 0); });
             /* Media gallery: the item's video plus 3 stills pulled from that
                same video — tap a thumb to watch or view in the main viewer. */
             var gimg = card.querySelector(".gimg");
@@ -3481,7 +3553,12 @@
             gimg.alt = p.name + " — product photo";
             strip.setAttribute("aria-label", p.name + " — photos and video");
             var tbtns = [];
+            var curIdx = 0;
+            var viewerMedia = [{ kind: "video", src: p.video, poster: p.poster || (gbase + "-poster.jpg") }];
+            for (var vi = 1; vi <= 3; vi++) viewerMedia.push({ kind: "still", src: gbase + "-still" + vi + ".jpg" });
+            gimg.addEventListener("click", function () { openMediaViewer(p, viewerMedia, curIdx); });
             function showMedia(idx) {
+              curIdx = idx;
               tbtns.forEach(function (b, bi) { b.setAttribute("aria-pressed", bi === idx ? "true" : "false"); });
               if (gmedia[idx].kind === "video") {
                 gimg.hidden = true; vid.hidden = false;
@@ -3511,6 +3588,7 @@
           } else {
             card.querySelector("img").src = p.img;
             card.querySelector("img").alt = p.name + " — product artwork";
+            card.querySelector("img").addEventListener("click", function () { openMediaViewer(p, [{ kind: "still", src: p.img }], 0); });
           }
           /* Favorite heart — toggles this product in the Favorites
              list. It lives in the media corner and swallows its own
