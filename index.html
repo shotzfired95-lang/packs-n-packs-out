@@ -538,6 +538,7 @@
       .prod .pdesc { font-size: 13.5px; color: var(--ink-soft); line-height: 1.45; margin-top: 4px; }
       .prod .pprice { font-family: "Archivo", sans-serif; font-weight: 900; font-size: 19px; margin-top: 6px; }
       .prod .pprice small { font-weight: 600; font-size: 12px; color: var(--ink-soft); }
+      .prod .pmember { font-family: "Archivo", sans-serif; font-weight: 800; font-size: 13px; color: var(--gold); margin-top: 2px; }
       .prod select { margin-top: 8px; font: inherit; font-size: 14px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 8px 10px; width: 100%; min-height: 42px; }
       .prod .add { margin-top: 10px; width: 100%; min-height: 46px; padding: 10px 12px; font-size: 14px; }
       /* Favorite heart on every product card — top-right of the media,
@@ -3543,7 +3544,8 @@
           });
           function syncPrice() {
             var s = p.sizes[parseInt(sel.value, 10)];
-            priceEl.innerHTML = money(s.p) + " <small>/ " + s.l + "</small>";
+            priceEl.innerHTML = money(s.p) + " <small>/ " + s.l + "</small>" +
+              (p.comingSoon ? '<div class="pmember">Members pay as low as ' + money(s.p * 0.85) + " — save " + money(s.p * 0.15) + "</div>" : "");
           }
           sel.addEventListener("change", syncPrice);
           syncPrice();
