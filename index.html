@@ -1424,7 +1424,7 @@
                 <p>These items are for pickup and local delivery only — they are never shipped. Pick them up at your spot or get them delivered locally, same as any order.</p>
                 <div class="gold-rule"></div>
               </div>
-              <p class="local-note" style="margin-bottom:14px;">🎄 Pickup &amp; delivery are paused through Saturday, Dec 12 — the store is shipping-only for the Holiday Event. This section reopens when pickup &amp; delivery return.</p>
+              <p class="local-note" style="margin-bottom:14px;">🎄 Browse the Local shelf now — pickup &amp; delivery ordering is paused through Saturday, Dec 12 for the Holiday Event and reopens Sunday, Dec 13.</p>
               <div class="prod-grid" id="localGrid"></div>
               <div class="local-empty" id="localEmpty">
                 <strong>No local items on the shelf yet</strong>
@@ -3558,6 +3558,9 @@
           if (p.soldOut) {
             if (dNote) { dNote.hidden = false; dNote.className = "drop-note " + (p.comingSoon ? "gold" : "ember"); dNote.textContent = p.comingSoon ? "Coming soon — keep your eyes open. 👀" : "Sold out — this item is gone."; }
             addBtn.disabled = true; addBtn.textContent = p.comingSoon ? "Coming Soon 🔜" : "Sold Out";
+          } else if (p.localOnly && LOCAL_PAUSED) {
+            if (dNote) { dNote.hidden = false; dNote.className = "drop-note gold"; dNote.textContent = "Browsing only right now — pickup & delivery ordering reopens Sunday, December 13."; }
+            addBtn.disabled = true; addBtn.textContent = "Ordering Paused — Back Dec 13";
           } else if (dAcc.inDrop && dNote) {
             if (dAcc.left <= 0) {
               dNote.hidden = false; dNote.className = "drop-note ember"; dNote.textContent = "Sold out — this drop item is gone.";
@@ -3648,8 +3651,8 @@
           var hasLocal = cartHasLocalOnly();
           var hasMain = cartHasMainItems();
           if (hasLocal && hasMain) return { mode: "mixed", allowed: [], blocked: true, notice: "Your cart mixes Local items with regular items. Local items are pickup or delivery only, and regular items ship only — please split this into two separate orders." };
-          if (hasLocal) return { mode: "local", allowed: ["pickup", "delivery"], blocked: false, notice: "Your cart has local-only items — those are pickup or delivery only, so shipping isn’t available for this order." };
           if (hasLocal && LOCAL_PAUSED) return { mode: "local", allowed: [], blocked: true, notice: "Pickup & delivery are paused through Saturday, December 12 — shipping only right now, and Local items can't ship, so they can't be ordered until pickup & delivery return." };
+          if (hasLocal) return { mode: "local", allowed: ["pickup", "delivery"], blocked: false, notice: "Your cart has local-only items — those are pickup or delivery only, so shipping isn’t available for this order." };
           if (SHIPPING_PAUSED) return { mode: "main", allowed: [], blocked: true, notice: "Shipping is temporarily paused — pickup & local delivery are available for Local section items. The items in your cart ship only, so they can’t be ordered until shipping returns." };
           return { mode: "main", allowed: ["shipping"], blocked: false, notice: "Regular items ship only — pickup & local delivery are for items in the Local Pickup & Delivery section." };
         }
@@ -3670,11 +3673,14 @@
           var hasLocal = cartHasLocalOnly();
           if (hasLocal && state.fulfillment === "shipping") state.fulfillment = "pickup";
           if (gate.mode === "main" && (state.fulfillment === "pickup" || state.fulfillment === "delivery")) state.fulfillment = "shipping";
-          if (LOCAL_PAUSED && !hasLocal) state.fulfillment = "shipping";
+          /* LOCAL_PAUSED (owner order Dec 10): people can VIEW the
+             Local items and switch to Pickup/Delivery to browse —
+             only placing the order is blocked (card button, addToCart
+             guard, checkout gate). No forced shipping, tabs enabled. */
           document.querySelectorAll("[data-ful]").forEach(function (b) {
             b.setAttribute("aria-pressed", b.getAttribute("data-ful") === state.fulfillment ? "true" : "false");
-            if (LOCAL_PAUSED && (b.getAttribute("data-ful") === "pickup" || b.getAttribute("data-ful") === "delivery")) {
-              b.disabled = true; b.setAttribute("aria-disabled", "true"); b.title = "Paused through Saturday, December 12 — shipping only right now";
+            if (b.getAttribute("data-ful") === "pickup" || b.getAttribute("data-ful") === "delivery") {
+              if (!b.closest || !b.closest("#coFulFields")) { b.disabled = false; b.removeAttribute("aria-disabled"); b.title = LOCAL_PAUSED ? "Browse Local items — ordering reopens Sunday, December 13" : ""; }
             }
             if (b.getAttribute("data-ful") === "shipping") {
               if (hasLocal) { b.disabled = true; b.setAttribute("aria-disabled", "true"); b.title = "Not available — your cart has local-only items"; }
@@ -6374,7 +6380,8 @@
         }
         function addToCart(p, size, qty) {
           if (!p || !size) return;
-          if (p.soldOut) { toast("That item is sold out"); return; }
+          if (p.soldOut) { toast(p.comingSoon ? "Coming soon — keep your eyes open 👀" : "That item is sold out"); return; }
+          if (p.localOnly && LOCAL_PAUSED) { toast("Pickup & delivery ordering is paused through Saturday, December 12 — Local items reopen Sunday, December 13."); return; }
           var dAcc2 = dropAccess(p.id);
           if (dAcc2.inDrop && !dAcc2.canBuy) {
             toast(dAcc2.left <= 0 ? "That drop item just sold out" : dAcc2.phase === "scheduled" ? "This drop hasn’t opened yet — Diamond members shop 1 hour early" : "Diamond members are shopping this drop now — it opens to everyone soon");
@@ -6914,7 +6921,9 @@
           if (gate.blocked) {
             var helperCo = gate.mode === "mixed"
               ? "Remove either the Local items or the regular items from your cart to check out."
-              : "The Local Pickup & Delivery section is still open — those items can be picked up or delivered locally.";
+              : (gate.mode === "local" && LOCAL_PAUSED)
+                ? "Remove the Local items to check out with shipping, or come back Sunday, December 13 when pickup & delivery reopen."
+                : "The Local Pickup & Delivery section is still open — those items can be picked up or delivered locally.";
             box.innerHTML = '<div class="fb-head">' + seg + "</div>" + gateNote +
               '<p style="font-size: 14px; color: var(--ink-soft); margin: 0;">' + helperCo + "</p>";
             box.querySelectorAll("[data-ful]").forEach(function (b) {
